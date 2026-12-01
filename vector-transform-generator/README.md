@@ -1,9 +1,9 @@
-# Wordmark Motion Generator
+# Vector Transform Generator
 
 워드마크 SVG의 디테일을 강조하는 로고 모션을 만들어 영상으로 내보내는 웹 도구예요.
 
 ## 여는 방법
-- 배포 주소: `https://nick-claude-test.vercel.app/wordmark-motion-generator/`
+- 배포 주소: `https://nick-claude-test.vercel.app/vector-transform-generator/`
 - 로컬: `index.html`을 Chrome으로 열어요. 파일 하나로 동작하고 설치할 것은 없어요.
 
 ## 탭

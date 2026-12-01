@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wordmark Motion Generator</title>
+<title>Vector Transform Generator</title>
 <style>
 /*
 VOICE: 애플 데스크톱 앱처럼 차분하고 정밀하게 — 결과 화면이 주인공, 인스펙터는 조용히.
@@ -104,7 +104,7 @@ body.morph .regs .fd>*{display:none}
 </head>
 <body>
 <header class="toolbar">
-  <h1>Wordmark Motion Generator</h1>
+  <h1>Vector Transform Generator</h1>
   <nav class="segc" id="tabs" aria-label="제네레이터 선택"><button data-tab="zoom" class="on">디테일 줌</button><button data-tab="morph">Before / After</button></nav>
   <div class="tb-r">
     <button class="btn" id="pngBtn">PNG</button>
@@ -268,8 +268,8 @@ let svgText=SAMPLE, logo=null, regions=[], sel=-1;
 let mode='edit', playing=false, t=0, total=1, TL=[], lastTs=0, recorder=null;
 
 /* ---------- storage ---------- */
-function save(){try{localStorage.setItem('wmg',JSON.stringify({S,svgText,regions:tab==='zoom'?regions:regStore.zoom,mRegions:tab==='morph'?regions:regStore.morph,svgB,svgA,tab}))}catch(e){}}
-function load(){try{const o=JSON.parse(localStorage.getItem('wmg')||'null');if(o){S={...DEF,...o.S};svgText=o.svgText||SAMPLE;regions=o.regions||[];svgB=o.svgB||null;svgA=o.svgA||null;regStore.morph=o.mRegions||null;if(S.mode==='xform')S.mode='cut';savedTab=o.tab==='morph'?'morph':'zoom';return true}}catch(e){}return false}
+function save(){try{localStorage.setItem('vtg',JSON.stringify({S,svgText,regions:tab==='zoom'?regions:regStore.zoom,mRegions:tab==='morph'?regions:regStore.morph,svgB,svgA,tab}))}catch(e){}}
+function load(){try{const o=JSON.parse(localStorage.getItem('vtg')||'null');if(o){S={...DEF,...o.S};svgText=o.svgText||SAMPLE;regions=o.regions||[];svgB=o.svgB||null;svgA=o.svgA||null;regStore.morph=o.mRegions||null;if(S.mode==='xform')S.mode='cut';savedTab=o.tab==='morph'?'morph':'zoom';return true}}catch(e){}return false}
 
 /* ---------- path parsing ---------- */
 function parseD(d){
@@ -671,7 +671,7 @@ async function saveBlob(name,blob){
   try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
   catch(e){toast('이 화면에서는 저장할 수 없어요. 브라우저에서 아티팩트를 열어 주세요.')}
 }
-$('pngBtn').onclick=()=>{if(recorder)return;setScale(RES[S.res]||1);draw();const name=`wordmark-frame-${W}x${H}-${t.toFixed(2)}s.png`;cv.toBlob(b=>b&&saveBlob(name,b),'image/png');setScale(1);draw()};
+$('pngBtn').onclick=()=>{if(recorder)return;setScale(RES[S.res]||1);draw();const name=`vector-transform-frame-${W}x${H}-${t.toFixed(2)}s.png`;cv.toBlob(b=>b&&saveBlob(name,b),'image/png');setScale(1);draw()};
 $('recBtn').onclick=()=>{
   if(recorder){return}
   if(!window.MediaRecorder||!cv.captureStream){toast('이 브라우저는 영상 녹화를 지원하지 않아요. 최신 Chrome/Safari를 사용해 주세요.');return}
@@ -685,7 +685,7 @@ $('recBtn').onclick=()=>{
 
   recorder.ondataavailable=e=>e.data.size&&chunks.push(e.data);
   recorder.onstop=()=>{stream.getTracks().forEach(tr=>tr.stop());recorder=null;$('recBtn').classList.remove('rec');$('recBtn').textContent='영상 내보내기';$('recNote').textContent='';
-    const fn=`wordmark-motion-${W}x${H}-${fps}fps.${ext}`;setScale(1);draw();
+    const fn=`vector-transform-${W}x${H}-${fps}fps.${ext}`;setScale(1);draw();
     saveBlob(fn,new Blob(chunks,{type:mime||'video/webm'}))};
   t=0;setMode('preview');draw();
   recorder.start(100);$('recBtn').classList.add('rec');$('recBtn').textContent='녹화 중…';$('recNote').textContent=`${W}×${H} · ${fps}fps · ${total.toFixed(1)}초 실시간 녹화 · 탭을 전환하지 마세요`;

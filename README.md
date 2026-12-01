@@ -26,5 +26,5 @@
 ## 함께 있는 도구
 - [`godbody-pose-generator/`](godbody-pose-generator/) — 목각 인형으로 포즈를 잡아 GODBODY 그림체 SVG로 내보내는 생성기
 - [`stopmotion-generator/`](stopmotion-generator/) — 처음·중간·끝 SVG 사이를 계산해 스톱모션 영상으로 만드는 생성기
-- [`wordmark-motion-generator/`](wordmark-motion-generator/) — 워드마크 SVG의 앵커·핸들을 드러내며 디테일을 확대하고, Before → After 로고 변환 모션을 만드는 생성기
+- [`vector-transform-generator/`](vector-transform-generator/) — 워드마크 SVG의 앵커·핸들을 드러내며 디테일을 확대하고, Before → After 로고 변환 모션을 만드는 생성기
 - [`links/`](links/) — 모든 제네레이터로 이동하는 링크 페이지
